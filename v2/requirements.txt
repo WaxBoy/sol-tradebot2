@@ -1,0 +1,4 @@
+aiohttp>=3.9.5
+PyYAML>=6.0.1
+solana>=0.30.3
+solders>=0.18.1

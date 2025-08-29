@@ -1,0 +1,11 @@
+{"ts": 1756496760502, "event": "START", "mode": "paper"}
+{"ts": 1756497002602, "event": "START", "mode": "paper"}
+{"ts": 1756497125713, "event": "ENTER", "token": "CjHHiSHob7UnQMvtCZZXpyvJ42eg7gWJaQQ7ze85pump", "sym": "Hodler", "strat": "new_listing", "size_usd": 33.333333333333336, "entry_price_usd": 0.0004351}
+{"ts": 1756497427256, "event": "EXIT", "token": "CjHHiSHob7UnQMvtCZZXpyvJ42eg7gWJaQQ7ze85pump", "reason": "TP2", "pnl_usd": -32.0, "eq": 968.0, "mdd": 3.2}
+{"ts": 1756499788491, "event": "ENTER", "token": "wpWXn1HXUNzZgzJKqB5R67TTJCGFvaTyDkHmtJobonk", "sym": "UNI", "strat": "new_listing", "size_usd": 32.266577355555555, "entry_price_usd": 0.0001864}
+{"ts": 1756499952249, "event": "EXIT", "token": "wpWXn1HXUNzZgzJKqB5R67TTJCGFvaTyDkHmtJobonk", "reason": "TRAIL", "pnl_usd": -25.08, "eq": 942.92, "mdd": 5.71}
+{"ts": 1756500891037, "event": "START", "mode": "paper"}
+{"ts": 1756501810942, "event": "ENTER", "token": "9RJ1u3hiuybJCxTHRax64iqGBEEtVkFwjm5sdxBzpump", "sym": "PROMAX", "strat": "pullback_buy", "size_usd": 50.0, "entry_price_usd": 0.0003659}
+{"ts": 1756501846298, "event": "EXIT", "token": "9RJ1u3hiuybJCxTHRax64iqGBEEtVkFwjm5sdxBzpump", "reason": "SL", "pnl_usd": -6.27, "eq": 993.73, "mdd": 0.63}
+{"ts": 1756503111682, "event": "START", "mode": "paper"}
+{"ts": 1756506230862, "event": "START", "mode": "paper"}

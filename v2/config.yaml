@@ -1,0 +1,72 @@
+# === Solana Memecoin Autopilot Bot — Minimal, Safe Defaults ===
+# All values are overridable with --config path/to/file.yaml
+
+discovery:
+  poll_interval_s: 30              # 10–60s recommended
+  min_liquidity_usd: 50000         # gate: pool liquidity (DexScreener)
+  min_volume_usd_5m: 5000          # gate: 5m volume (DexScreener)
+  dedupe_state_csv: "state_seen.csv"  # lightweight restart-safety
+  use_jupiter_recent: false        # optional assist (Jupiter Token API v2 'recent'); off by default
+  max_pairs_per_poll: 50           # cap work per cycle
+
+scoring:
+  max_spread_pct: 1.5              # gate: roundtrip spread (buy->sell via Jupiter), %
+  max_price_impact_pct: 1.0        # gate: price impact for small notional, %
+  min_age_s: 120                   # avoid ultra-fresh rugs: >=2 minutes old
+  max_age_s: 86400                 # avoid stale zombies: <=24h old
+  momentum_window_s: 900           # recent window ~15m for momentum proxy
+
+strategies:
+  new_listing:
+    enabled: true
+    age_max_s: 900                 # take within first 15m only
+    sl_pct: 15.0                   # fixed stop-loss
+    tp_layers_pct: [10.0, 25.0]    # take-profit layers (TP1 50% position, TP2 rest)
+    trail_pct: 8.0                 # trailing stop on remainder
+    ttl_s: 7200                    # max hold 2h
+  momentum_breakout:
+    enabled: true
+    change_m15_min_pct: 8.0        # 15m breakout threshold
+    vol5m_usd_min: 10000           # confirm with activity
+    sl_pct: 12.0
+    tp_layers_pct: [8.0, 18.0]
+    trail_pct: 6.0
+    ttl_s: 14400                   # 4h max
+  pullback_buy:
+    enabled: true
+    trend_h1_min_pct: 10.0         # uptrend context (h1 priceChange)
+    retrace_pct: 6.0               # buy ~6% pullback
+    bounce_conf_pct: 2.0           # require small rebound after pullback
+    sl_pct: 10.0
+    tp_layers_pct: [6.0, 14.0]
+    trail_pct: 5.0
+    ttl_s: 21600                   # 6h max
+
+risk:
+  equity_base_usd: 1000.0          # paper equity base for sizing/PnL
+  risk_per_trade_pct: 0.5          # risk budget per trade (% of equity)
+  max_concurrent: 2
+  max_trades_per_day: 6
+  daily_loss_limit_pct: 5.0        # halt new entries after this daily loss
+  max_drawdown_pct: 20.0           # halt new entries if max DD breached
+  pool_liq_cap_pct: 0.30           # never >30% of pool liquidity (USD notionals)
+
+execution:
+  paper: true                      # default runs in paper mode
+  base_mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" # USDC
+  base_decimals: 6                 # USDC=6, SOL=9
+  slippage_tolerance_pct: 0.5
+  rpc_url: "https://api.mainnet-beta.solana.com"   # public RPC (rate-limited)
+  keypair_path: ""                 # set for --live (Solana JSON keypair)
+  discord_webhook: ""              # optional alerts
+
+files:
+  events_jsonl: "events.jsonl"     # structured events
+  trades_csv: "trades.csv"         # closed trades
+  ticks_csv: "ticks.csv"           # captured quotes/ticks for backtest
+  open_positions_csv: "positions_open.csv"  # idempotent restarts
+
+backtest:
+  train_ratio: 0.6                 # walk-forward: 60% train, 40% test (split into 2 folds internally)
+  min_profit_factor: 1.2           # reject params if PF < 1.2
+  max_dd_pct: 25.0                 # reject if max drawdown > 25%
