@@ -9,3 +9,7 @@
 {"ts": 1756501846298, "event": "EXIT", "token": "9RJ1u3hiuybJCxTHRax64iqGBEEtVkFwjm5sdxBzpump", "reason": "SL", "pnl_usd": -6.27, "eq": 993.73, "mdd": 0.63}
 {"ts": 1756503111682, "event": "START", "mode": "paper"}
 {"ts": 1756506230862, "event": "START", "mode": "paper"}
+{"ts": 1756506639375, "event": "ENTER", "token": "4c2XoiA6Nxnu4YUNTNneQ2UYbRjPrw34XQqwjmLRbonk", "sym": "WLFI", "strat": "pullback_buy", "size_usd": 50.0, "entry_price_usd": 0.0001817}
+{"ts": 1756506713110, "event": "EXIT", "token": "4c2XoiA6Nxnu4YUNTNneQ2UYbRjPrw34XQqwjmLRbonk", "reason": "TP2", "pnl_usd": 8.18, "eq": 1008.18, "mdd": 0.0}
+{"ts": 1756509715026, "event": "ENTER", "token": "5vMv8xcwscqPREMho4ewYsKZnvKiZCmmaQw1HTCfpump", "sym": "minipekka", "strat": "pullback_buy", "size_usd": 50.408896750000004, "entry_price_usd": 0.0001861}
+{"ts": 1756509767503, "event": "EXIT", "token": "5vMv8xcwscqPREMho4ewYsKZnvKiZCmmaQw1HTCfpump", "reason": "TRAIL", "pnl_usd": -1.76, "eq": 1006.41, "mdd": 0.17}

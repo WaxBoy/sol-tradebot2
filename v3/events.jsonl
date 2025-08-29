@@ -1,0 +1,33 @@
+{"ts": 1756506656680, "level": "INFO", "event": "START", "mode": "paper"}
+{"ts": 1756508081539, "level": "INFO", "event": "START", "mode": "paper"}
+{"ts": 1756508081920, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 25, "pools": 44, "survivors": 6}
+{"ts": 1756508082414, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "3jmEyMGKmtEfELWDXQdcRSCFhEF6G6xLCj3jMkampump"}
+{"ts": 1756508082470, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "2MZ1e17kg2wKpaTN6eosErctUtagf2w3EvyZCyrbpRTy"}
+{"ts": 1756508082537, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "5vMv8xcwscqPREMho4ewYsKZnvKiZCmmaQw1HTCfpump"}
+{"ts": 1756508082559, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "4c2XoiA6Nxnu4YUNTNneQ2UYbRjPrw34XQqwjmLRbonk"}
+{"ts": 1756508082592, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "4FpuHxy1ABAo5bAyybq2eksM684okEVPBFePUKFtpump"}
+{"ts": 1756508082594, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "4gnVc14RjKGx7DZrPcXBCfTXH3Ka72mayzUpJnQBpump"}
+{"ts": 1756508103328, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 25, "pools": 44, "survivors": 6}
+{"ts": 1756508129280, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 45, "survivors": 6}
+{"ts": 1756508155586, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508155833, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "DAr3BsLQzQSzEronHgwuudcfUKAuQjBvAGfj3RWrpump"}
+{"ts": 1756508179388, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508202879, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508227289, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508254438, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508278538, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508304724, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508328358, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508350926, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508378438, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508400154, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508427061, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 7}
+{"ts": 1756508453834, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 42, "survivors": 8}
+{"ts": 1756508454044, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "JA1fVCTjNyjAY29m8oVShPhfrmTdzKWWMYmAjNp9nREV"}
+{"ts": 1756508476280, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 43, "survivors": 8}
+{"ts": 1756508500607, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 43, "survivors": 9}
+{"ts": 1756508500856, "level": "DEBUG", "event": "RPC_GATES_FAIL", "mint": "GAvwqEWAUg27PynnEzNciu5yYF7uEggHFtWjdW5Apump"}
+{"ts": 1756508527562, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 8}
+{"ts": 1756508554525, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 8}
+{"ts": 1756508576443, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 8}
+{"ts": 1756508598752, "level": "INFO", "event": "DISCOVERY_OK", "tokens": 26, "pools": 41, "survivors": 8}

@@ -1,0 +1,103 @@
+# ========================
+# Solana Memecoin Autopilot Bot — Config (safe defaults)
+# Runs on Windows 11 + Python 3.11, single process, asyncio only.
+# ========================
+
+discovery:
+  # Poll DexScreener "Solana pairs" via search (free) and filter by pairCreatedAt & metrics.
+  # Interval and jitter help avoid rate limits / thundering herd.
+  poll_interval_s: 20
+  poll_jitter_s: 7
+  max_pairs_per_poll: 30         # hard cap per poll (≤ 50 recommended)
+  min_liquidity_usd: 2000        # pre-filter gate
+  min_volume_usd: 500            # pre-filter gate (m5)
+  min_age_s: 30                  # gate out too-fresh (AMM may not be routable yet)
+  max_age_s: 7200                # ≤ 2h since pair creation preferred window
+
+scoring:
+  max_spread_pct: 2.0            # derived from buy/sell quotes
+  max_price_impact_pct: 8.0      # at largest quote size
+  momentum_window_s: 900         # 15m proxy (we use DexScreener m15 when available)
+  impact_slope_max_per_$10: 1.5  # monotonic, sublinear requirement (Δimpact per +$10)
+  weights:
+    liq_depth: 0.45
+    momentum: 0.25
+    spread: 0.20
+    age: 0.10
+
+rpc_safety:
+  require_renounced: true                 # mintAuthority & freezeAuthority must be null
+  unrenounced_age_s_allow: 1800           # if not renounced but very new, allow tiny size
+  unrenounced_max_risk_pct: 0.10          # ≤ 10% of normal risk allocation
+  top1_holder_max_pct: 35.0               # hard gate
+  top3_holder_max_pct: 60.0               # hard gate
+  allowed_decimals: [6, 8, 9]
+  min_supply: 1_000_000                   # sanity (atomic units / 10**decimals is supply)
+  max_supply: 1_000_000_000_000_000
+  # NOTE: This bot verifies the DEX/dexId reported by DexScreener (cheap & sufficient).
+  # Keep only mainstream AMMs. Add/remove as you wish.
+  allowed_program_ids: ["raydium", "orca", "meteora", "pumpfun", "pumpfun amm", "raydium clmm"]
+
+jupiter:
+  # USD-equivalent sizes for ExactIn quotes; checked for both buy & sell.
+  quote_sizes_usd: [10, 50, 100]
+  quote_concurrency: 6
+
+strategies:
+  new_listing_orb:
+    enable: true
+    orb_window_min: 5
+    orb_max_age_s: 1200         # only within first 20 minutes
+    orb_min_vol_uptick: 1.25    # m5 volume uptick factor vs last observation
+    sl_pct: 8.0                 # fallback SL cap if OR distance is wider
+    max_sl_pct: 10.0
+    tp_layers:
+      - { pct: 50, multiple_R: 1.0 }
+      - { pct: 50, multiple_R: 2.0 }
+    trail_pct: 4.0
+    ttl_s: 5400                 # 90 min max hold
+
+  momentum_breakout:
+    enable: true
+    mom_min_change_pct: 10.0    # DexScreener priceChange.m5 threshold
+    mom_hot_pct: 25.0           # if too hot, apply cooldown
+    mom_cooldown_s: 120
+    sl_pct: 9.0
+    tp_layers:
+      - { pct: 50, multiple_R: 1.0 }
+      - { pct: 50, multiple_R: 1.8 }
+    trail_pct: 3.5
+    ttl_s: 7200
+
+  pullback_buy:
+    enable: true
+    pullback_arm_pct: 18.0
+    pullback_bounce_confirm_pct: 6.0
+    uptrend_window_s: 900
+    sl_pct: 7.5
+    tp_layers:
+      - { pct: 50, multiple_R: 1.0 }
+      - { pct: 50, multiple_R: 1.6 }
+    trail_pct: 3.0
+    ttl_s: 10800
+
+risk:
+  equity_base: 1000.0            # paper equity base in USD
+  risk_per_trade_pct: 0.5        # % of equity at risk per trade (R)
+  max_concurrent: 3
+  max_trades_per_day: 12
+  daily_loss_limit_pct: 8.0
+  max_drawdown_pct: 25.0
+  pool_liq_cap_pct: 1.5          # cap position size as % of pool liquidity
+  per_mint_cooldown_s: 1800
+
+execution:
+  slippage_tolerance_pct: 1.0
+  # Base mint for quotes & accounting. Use one of:
+  #  - "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" (USDC, 6 decimals)
+  #  - "So11111111111111111111111111111111111111112"  (SOL, 9 decimals)
+  base_mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  rpc_url: "https://api.mainnet-beta.solana.com"   # free public RPC
+  discord_webhook: ""                               # optional; "" disables
+
+# END
